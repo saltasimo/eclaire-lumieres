@@ -7,9 +7,19 @@
 <meta name="theme-color" content="#ddd2c4">
 <title>Invitation · Eclaire</title>
 <meta name="description" content="Invitation de mariage · Eclaire Weddings & Events, Salé">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eclaire Weddings &amp; Events">
+<meta property="og:title" content="Vous êtes invités · Eclaire">
+<meta property="og:description" content="Touchez pour ouvrir votre invitation de mariage.">
+<meta property="og:url" content="https://saltasimo.github.io/eclaire-lumieres/invitation/">
+<meta property="og:image" content="https://saltasimo.github.io/eclaire-lumieres/brand/og-invitation.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Playfair+Display:wght@800;900&family=Montserrat:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Playfair+Display:wght@800;900&family=Montserrat:wght@400;500;600&display=swap">
 <style>
 /* A sealed envelope on linen. The gold wax seal carries the couple's initials in relief; touching it breaks
    the seal, the flap lifts, the letter slides out with their names, and the invitation continues below on
@@ -18,7 +28,6 @@
   --f-script:"Great Vibes","Snell Roundhand","Apple Chancery",cursive;
   --f-serif:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
   --f-ar:"Amiri","Geeza Pro",serif;
-  --f-ar-name:"Aref Ruqaa","Amiri",serif;
   --linen:#ddd2c4; --m-paper:#f7f3ec; --m-ink:#2b2622; --m-soft:#5f574e; --m-line:#a79c8f; --m-gold:#b0915a; --m-gold2:#86692f; --m-warn:#a8492f;
   --paper:#f6f1e8; --ink:#36302a; --soft:#6e6254; --line:#d6cab9; --accent:#a98a52; --onAccent:#fffaf2;
   --photo:saturate(.78) sepia(.1) contrast(1.03);
@@ -39,21 +48,19 @@ img{max-width:100%;display:block}
 /* ================= COVER (first screen) =================
    Beige handmade paper above, ivory below; the paper ends in a curved flap held by the gold seal.
    Touching the seal lifts the flap up and away, revealing the invitation. */
-.cv{position:fixed;inset:0;z-index:30;display:grid;grid-template-rows:auto 1fr;overflow:hidden;color:var(--ink);text-align:center;transition:opacity .6s ease}
+.cv{--c:1;position:fixed;inset:0;z-index:30;display:grid;grid-template-rows:auto 1fr;overflow:hidden;color:var(--ink);text-align:center;transition:opacity .6s ease}
 .cv-wrap{position:relative;z-index:2;margin-bottom:-118px;filter:drop-shadow(0 10px 9px rgba(70,50,30,.26));transition:transform 1.15s cubic-bezier(.65,0,.25,1) .2s}
-.cv-top{display:grid;justify-items:center;align-content:center;gap:8px;min-height:calc(56svh + 118px);padding:calc(54px + env(safe-area-inset-top,0px)) 24px 124px;
+.cv-top{display:grid;justify-items:center;align-content:center;gap:calc(8px*var(--c));min-height:calc(56svh*var(--c) + 118px);padding:calc(54px*var(--c) + env(safe-area-inset-top,0px)) 24px calc(118px + 6px*var(--c));
   background-color:#e2d6c6;background-image:var(--fiber),var(--grain);
   -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 117px) no-repeat,radial-gradient(ellipse 78% 100% at 50% 0,#000 99%,transparent 100%) bottom/100% 118px no-repeat;
           mask:linear-gradient(#000 0 0) top/100% calc(100% - 117px) no-repeat,radial-gradient(ellipse 78% 100% at 50% 0,#000 99%,transparent 100%) bottom/100% 118px no-repeat}
 .cv .op{margin:0 0 4px;font-family:var(--f-ar);font-size:17px;color:var(--soft);max-width:30ch}
 .cv .mono{font-size:26px}.cv .mono i{height:26px}
 .cv .date{margin:4px 0 2px;font-size:13.5px;letter-spacing:.28em;text-transform:uppercase}
-.cv .names{font-size:clamp(58px,17vw,76px)}
-.cv .names-ar{margin:0;font-size:24px}
-.cv-bot{display:grid;justify-items:center;align-content:start;gap:12px;padding:184px 24px calc(30px + env(safe-area-inset-bottom,0px));background-color:var(--paper);background-image:var(--grain);transition:opacity .5s ease,transform .8s ease}
+.cv .names{font-size:calc(clamp(58px,17vw,76px)*var(--c));width:100%;overflow-wrap:anywhere}
+.cv-bot{display:grid;justify-items:center;align-content:start;gap:calc(12px*var(--c));padding:calc(124px + 60px*var(--c)) 24px calc(30px + env(safe-area-inset-bottom,0px));background-color:var(--paper);background-image:var(--grain);transition:opacity .5s ease,transform .8s ease}
 .cv-bot .caps{font-size:13px}
 .cv-bot .tap{margin:4px 0 0;font-size:14px;font-style:italic;color:var(--soft);display:grid;gap:0}
-.cv-bot .tap span{font-family:var(--f-ar);font-style:normal;font-size:16px}
 .seal-btn{position:absolute;left:50%;top:calc(100% - 16px);width:98px;height:98px;transform:translate(-50%,-50%);z-index:3;border:0;padding:0;background:none;border-radius:50%;
   transition:transform .55s cubic-bezier(.3,1.5,.5,1),opacity .4s ease .1s;filter:drop-shadow(0 6px 7px rgba(70,45,15,.38)) drop-shadow(0 1px 1px rgba(70,45,15,.3))}
 .seal-btn svg{width:100%;height:100%;display:block;overflow:visible}
@@ -73,7 +80,6 @@ img{max-width:100%;display:block}
 .scrh{margin:0;font-family:var(--f-script);font-weight:400;font-size:46px;line-height:1.05;text-wrap:balance}
 .scrd{margin:2px 0;font-family:var(--f-script);font-weight:400;font-size:36px;line-height:1.15}
 .p{margin:0;max-width:27ch;font-size:17.5px;line-height:1.5}
-.p.ar{font-family:var(--f-ar);direction:rtl;font-size:18px;line-height:1.75;color:var(--soft)}
 .caps{margin:0;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;line-height:1.7;max-width:30ch}
 .soft{color:var(--soft)}
 .caps .tm{text-transform:none;letter-spacing:.08em}
@@ -85,11 +91,10 @@ img{max-width:100%;display:block}
 .btnfill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 34px;border:0;background:var(--accent);color:var(--onAccent);font-family:var(--f-serif);font-size:14px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;border-radius:2px}
 
 .inv.in .sec:first-of-type > *{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
-.inv.live .sec:first-of-type > *,.inv.live .letter > *{animation:none!important}
+.inv.live .sec:first-of-type > *{animation:none!important}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .names{margin:6px 0 0;font-family:var(--f-script);font-weight:400;line-height:.98;display:grid;justify-items:center}
 .names i{font-style:normal;font-size:.45em;line-height:1.15}
-.names-ar{font-family:var(--f-ar-name);line-height:1.4;direction:rtl;color:var(--soft)}
 
 /* gallery */
 .gal{position:relative;width:100%}
@@ -123,19 +128,6 @@ img{max-width:100%;display:block}
 .count .done{font-size:22px;font-style:italic;border:0}
 .cd a{color:#fbf6ee;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;text-underline-offset:4px;margin-top:16px}
 
-.rsvp{display:grid;gap:14px;width:100%;max-width:300px;text-align:left}
-.rsvp label,.rsvp .lab{display:grid;gap:5px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
-.rsvp input,.rsvp textarea{background:rgba(255,255,255,.65);border:1px solid var(--line);padding:11px 12px;font-family:var(--f-serif);font-size:17px;color:var(--ink);border-radius:2px;width:100%;letter-spacing:0;text-transform:none}
-.rsvp textarea{resize:vertical;min-height:72px}
-.rsvp input:focus,.rsvp textarea:focus{outline:none;border-color:var(--accent)}
-.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:rgba(255,255,255,.65)}
-.seg button{border:0;background:transparent;padding:11px 6px;font-family:var(--f-serif);font-size:15.5px;color:var(--ink);letter-spacing:0;text-transform:none}
-.seg button[aria-pressed="true"]{background:var(--accent);color:var(--onAccent)}
-.step{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink)}
-.step button{width:36px;height:36px;border:1px solid var(--line);background:transparent;border-radius:50%;font-size:18px;line-height:1;color:var(--ink)}
-.step output{font-size:23px;min-width:2ch;text-align:center;letter-spacing:0}
-.rsvp .btnfill{justify-self:center;margin-top:6px}
-.rsvp .msg{margin:0;text-align:center;font-size:15px;color:var(--soft);font-style:italic;letter-spacing:0;text-transform:none}
 .foot{padding:20px 20px calc(28px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:8px;color:var(--soft);font-size:11px;letter-spacing:.26em;text-transform:uppercase;border-top:1px solid var(--line);margin:0 30px}
 .foot .sym{width:18px;height:24px;background:var(--soft);-webkit-mask:url(img/symbol-ivory.png) center/contain no-repeat;mask:url(img/symbol-ivory.png) center/contain no-repeat}
 
@@ -221,7 +213,7 @@ img{max-width:100%;display:block}
   .phones{width:100%}}
 @media (max-width:560px){.blk{padding:26px 18px 22px}.prow{grid-template-columns:96px minmax(0,1fr) 34px}}
 @media (max-width:420px){.qrbox{grid-template-columns:minmax(0,1fr)}.qrbox .qr{max-width:200px;margin:0 auto}}
-@media (prefers-reduced-motion:reduce){.seal-btn::after,.letter .down b{animation:none}.inv.in .letter > *{animation:none}}
+@media (prefers-reduced-motion:reduce){.seal-btn::after{animation:none}}
 
 /* ===== maker in the home page's style: dark ground, one rounded card, Playfair titles, Great Vibes, Montserrat, gold pills ===== */
 #maker{--gold:#8E6A2C;--gold-hi:#A57C35;--f-title:"Playfair Display","Didot","Bodoni 72",Georgia,serif;--f-body:"Montserrat","Segoe UI",system-ui,sans-serif;--gutter:clamp(10px,2.4vw,36px);
@@ -370,7 +362,6 @@ img{max-width:100%;display:block}
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
-  const TZ = 'Africa/Casablanca';
   const DEF_PROG = [['20:00', 'Accueil des invités'], ['21:00', 'Entrée des mariés'], ['22:30', 'Dîner'], ['00:30', 'Le gâteau'], ['01:00', 'Soirée dansante']];
   const DEF_COLS = ['#ffffff', '#1b1a18', '#c39a5a'];
   const pad = (n) => String(n).padStart(2, '0');
@@ -398,24 +389,22 @@ img{max-width:100%;display:block}
     const prog = Array.isArray(o.p) ? o.p.slice(0, 7).map((r) => Array.isArray(r) ? [isTime(r[0]) ? r[0] : '', str(r[1], 40)] : null).filter((r) => r && (r[0] || r[1])) : DEF_PROG;
     const cols = Array.isArray(o.c) ? o.c.slice(0, 5).filter((c) => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c)) : DEF_COLS;
     return {
-      bf: str(o.bf, 24), ba: str(o.ba, 24), gf: str(o.gf, 24), ga: str(o.ga, 24),
-      ff: str(o.ff, 60), fa: str(o.fa, 60), o: str(o.o, 90), n: str(o.n, 200),
+      bf: str(o.bf, 24), gf: str(o.gf, 24),
+      ff: str(o.ff, 60), o: str(o.o, 90), n: str(o.n, 200),
       d: isDate(o.d) ? o.d : '', h: isTime(o.h) ? o.h : '20:00', m: map,
       p: prog, c: cols, ct: str(o.ct, 120),
-      w: str(o.w, 16).replace(/\D/g, ''), r: isDate(o.r) ? o.r : '', l: T[o.l] ? o.l : 'fr',
+      l: T[o.l] ? o.l : 'fr',
     };
   }
 
   // ---------- dates ----------
+  // Salé is on GMT all year since 20 September 2026. Fixed here on purpose: phones that
+  // have not been updated still believe Morocco is GMT+1 and would be one hour off.
   function zonedEpoch(d, h) {
     const [Y, M, D] = d.split('-').map(Number), [hh, mm] = h.split(':').map(Number);
-    const guess = Date.UTC(Y, M - 1, D, hh, mm);
-    const parts = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date(guess));
-    const g = Object.fromEntries(parts.map((p) => [p.type, p.value]));
-    return guess - (Date.UTC(+g.year, +g.month - 1, +g.day, +g.hour % 24, +g.minute) - guess);
+    return Date.UTC(Y, M - 1, D, hh, mm);
   }
   const fmt = (d, loc, opt) => new Intl.DateTimeFormat(loc, Object.assign({ timeZone: 'UTC' }, opt)).format(new Date(d + 'T12:00:00Z'));
-  const AR = 'ar-MA-u-nu-latn';
   // ---------- languages: one invitation, sent in French, English or Spanish ----------
   const T = {
     fr: { loc: 'fr-FR', h: true, invite: 'vous invitent à leur mariage', tap: 'Touchez le sceau pour ouvrir', open: 'Ouvrir l\u2019invitation',
@@ -507,7 +496,7 @@ img{max-width:100%;display:block}
     <circle cx="100" cy="100" r="67" fill="none" stroke="#c9c9c9" stroke-width="10"/>
     <circle cx="100" cy="100" r="61" fill="#6c6c6c"/>
     <circle cx="100" cy="100" r="56" fill="none" stroke="#888" stroke-width="1.4"/>
-    <text x="100" y="121" text-anchor="middle" font-family="Great Vibes, Snell Roundhand, cursive" font-size="64" fill="#e2e2e2">${esc(a)}<tspan font-size="30" dy="-12" dx="-2">&amp;</tspan><tspan font-size="64" dy="12" dx="-2">${esc(b)}</tspan></text>
+    <text x="100" y="121" text-anchor="middle" font-family="Great Vibes, Snell Roundhand, cursive" font-size="64" fill="#e2e2e2">${esc(a)}<tspan font-size="24" dy="-10" dx="-7">&amp;</tspan><tspan font-size="64" dy="10" dx="-7">${esc(b)}</tspan></text>
   </g>
   <path d="${d}" fill="url(#${id}g)" style="mix-blend-mode:soft-light"/>
 </svg>`;
@@ -538,6 +527,25 @@ img{max-width:100%;display:block}
     document.documentElement.style.overflow = 'hidden';
     return cv;
   }
+
+  /* everything up to "touch the seal" must be on screen: shrink the cover little by little until it is,
+     and keep wide initials inside the ring of the seal */
+  function fitCover(cv) {
+    const t = cv.querySelector('.seal-btn text');
+    if (t) {
+      t.removeAttribute('transform');
+      const b = t.getBBox(), k = Math.min(1, 108 / Math.max(1, b.width));
+      t.setAttribute('transform', `translate(96 100) scale(${k.toFixed(3)}) translate(-100 -100)`);
+    }
+    const tap = cv.querySelector('.tap'), nm = [...cv.querySelectorAll('.names span')];
+    for (let c = 1; c >= .44; c -= .04) {
+      cv.style.setProperty('--c', c.toFixed(2));
+      const low = tap.getBoundingClientRect().bottom - cv.getBoundingClientRect().top;
+      if (low <= cv.clientHeight - 14 && nm.every((s) => s.scrollWidth <= s.clientWidth + 1)) break;
+    }
+  }
+  const refit = () => { const cv = document.querySelector('.cv:not(.open)'); if (cv) fitCover(cv); };
+  addEventListener('resize', refit);
 
   function gallery(list) {
     const g = el('div', 'gal'), tr = el('div', 'track'), dots = el('div', 'dots');
@@ -590,13 +598,7 @@ img{max-width:100%;display:block}
       const cal = el('a', '', L.cal); cal.href = icsUrl(x); cal.download = 'mariage-' + slug(b) + '-' + slug(g) + '.ics'; cd.append(cal);
       inv.append(cd);
     }
-    // 6. RSVP
-    if (x.w) {
-      s = sec(); s.append(el('h2', 'scrh', 'Votre réponse'));
-      s.append(el('p', 'caps', x.r ? 'Merci de confirmer votre présence avant le ' + fmt(x.r, 'fr-FR', { day: 'numeric', month: 'long' }) : 'Merci de confirmer votre présence'));
-      s.append(rsvpForm(x));
-    }
-    // 7. closing
+    // 6. closing
     s = sec(); s.append(el('hr', 'rule'), el('p', 'caps soft', L.love), el('h2', 'scrh', b + ' & ' + g));
     s.append(sprig());
     const ft = el('footer', 'foot'); ft.append(el('span', 'sym'), el('span', '', 'Eclaire Weddings & Events')); inv.append(ft);
@@ -625,39 +627,6 @@ img{max-width:100%;display:block}
     return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
   }
 
-  let uid = 0;
-  function rsvpForm(x) {
-    const k = ++uid, f = el('form', 'rsvp'); f.noValidate = true;
-    const l1 = el('label'); l1.htmlFor = 'rn' + k; l1.append('Votre nom · الاسم'); const nI = el('input'); nI.id = 'rn' + k; nI.maxLength = 40; nI.autocomplete = 'name'; nI.placeholder = 'Prénom et nom'; l1.append(nI);
-    const l2 = el('div', 'lab'); l2.append('Serez-vous des nôtres ?'); const seg = el('div', 'seg');
-    const yes = el('button', '', 'Avec plaisir'), no = el('button', '', 'Je ne pourrai pas'); yes.type = no.type = 'button'; seg.append(yes, no); l2.append(seg);
-    const l3 = el('div', 'lab'); l3.append('Nombre de personnes');
-    const st = el('div', 'step'); const mi = el('button', '', '−'), out = el('output', '', '1'), pl = el('button', '', '+'); mi.type = pl.type = 'button'; mi.setAttribute('aria-label', 'Moins'); pl.setAttribute('aria-label', 'Plus'); st.append(mi, out, pl); l3.append(st);
-    const l4 = el('label'); l4.htmlFor = 'rm' + k; l4.append('Vos vœux · كلمة للعروسين'); const mT = el('textarea'); mT.id = 'rm' + k; mT.maxLength = 300; mT.rows = 3; l4.append(mT);
-    const send = el('button', 'btnfill', 'Envoyer'); send.type = 'submit';
-    const msg = el('p', 'msg', 'WhatsApp s’ouvre avec votre réponse déjà écrite.');
-    f.append(l1, l2, l3, l4, send, msg);
-    let n = 1, ok = true;
-    const setOk = (v) => { ok = v; yes.setAttribute('aria-pressed', v); no.setAttribute('aria-pressed', !v); l3.hidden = !v; };
-    setOk(true);
-    yes.onclick = () => setOk(true); no.onclick = () => setOk(false);
-    mi.onclick = () => { n = Math.max(1, n - 1); out.textContent = n; }; pl.onclick = () => { n = Math.min(10, n + 1); out.textContent = n; };
-    f.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const who = nI.value.trim();
-      if (!who) { nI.focus(); msg.textContent = 'Écrivez votre nom pour que les mariés sachent qui répond.'; return; }
-      const { b, g } = names(x), note = mT.value.trim(), date = x.d ? ' le ' + fmt(x.d, 'fr-FR', { day: 'numeric', month: 'long' }) : '';
-      let t = ok
-        ? `Bonjour, c'est ${who}. Je confirme ma présence au mariage de ${b} & ${g}${date} : ${n} personne${n > 1 ? 's' : ''}.\nمرحبا، أنا ${who}. أؤكد حضوري لحفل الزفاف: ${n} ${n > 1 ? 'أشخاص' : 'شخص'}.`
-        : `Bonjour, c'est ${who}. Je ne pourrai malheureusement pas être présent(e) au mariage de ${b} & ${g}.\nمرحبا، أنا ${who}. أعتذر عن الحضور.`;
-      if (note) t += '\n\n« ' + note + ' »';
-      if (/[?&]preview=1/.test(location.search)) { msg.textContent = 'Aperçu : chez vos invités, WhatsApp s’ouvre ici.'; return; }
-      const a = document.createElement('a'); a.href = 'https://wa.me/' + x.w + '?text=' + encodeURIComponent(t); a.target = '_blank'; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove();
-      msg.textContent = 'Merci ! Envoyez le message dans WhatsApp pour terminer.';
-    });
-    return f;
-  }
-
   // ---------- guest ----------
   async function showGuest(code) {
     let x = null;
@@ -677,8 +646,8 @@ img{max-width:100%;display:block}
       if (q.get('to')) { const t = inv.querySelector('#' + q.get('to')) || inv.querySelector('.sec'); requestAnimationFrame(() => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, t.getBoundingClientRect().top + scrollY - 30); }); }
       return;
     }
-    document.body.append(cover(x, inv));
-    if (document.fonts) document.fonts.ready.then(() => { const s = document.querySelector('.seal-btn'); if (s) { const h = s.innerHTML; s.innerHTML = h; } });
+    document.body.append(cover(x, inv)); refit();
+    if (document.fonts) document.fonts.ready.then(() => { const s = document.querySelector('.seal-btn'); if (s) { const h = s.innerHTML; s.innerHTML = h; } refit(); });
     if (/[?&]preview=1/.test(location.search)) livePreview(x);
   }
 
@@ -689,7 +658,7 @@ img{max-width:100%;display:block}
     const jump = (to) => {
       const cv = document.querySelector('.cv'), inv = document.querySelector('#gcol .inv');
       if (!inv) return;
-      if (to === 'cover') { if (!cv) { inv.classList.remove('in', 'live'); document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 0); document.documentElement.style.scrollBehavior = ''; document.body.append(cover(cur, inv)); } return; }
+      if (to === 'cover') { if (!cv) { inv.classList.remove('in', 'live'); document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 0); document.documentElement.style.scrollBehavior = ''; document.body.append(cover(cur, inv)); refit(); } return; }
       if (cv) { cv.remove(); document.documentElement.style.overflow = ''; inv.classList.add('in'); }
       const t = to === 'top' ? inv.querySelector('.sec') : inv.querySelector('#' + to);
       if (t) scrollTo({ top: Math.max(0, t.getBoundingClientRect().top + scrollY - 20), behavior: 'smooth' });
@@ -705,7 +674,7 @@ img{max-width:100%;display:block}
         const inv = renderInvitation(x);
         if (!cv) inv.classList.add('in', 'live');
         old.replaceWith(inv);
-        if (cv) { const nc = cover(x, inv); cv.replaceWith(nc); }
+        if (cv) { const nc = cover(x, inv); cv.replaceWith(nc); refit(); }
         else { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, y); document.documentElement.style.scrollBehavior = ''; }
       }
       if (e.data.to) jump(e.data.to);
@@ -747,6 +716,7 @@ img{max-width:100%;display:block}
       if (pvReady) pushPhone({ code: pvCode }); else if (!pvFrame().src) loadPhones(); else pushLater = true;
     }, 450);
   }
+  const todayIso = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   const defaultDate = () => new Date(Date.now() + 90 * 864e5).toISOString().slice(0, 10);
   function fitPhone() {
     const w = $('#hr').clientWidth, wide = innerWidth > 980;
@@ -768,6 +738,7 @@ img{max-width:100%;display:block}
     const x = readForm(), err = $('#err');
     const miss = [!x.bf && 'le prénom de la mariée', !x.gf && 'le prénom du marié', !x.d && 'la date'].filter(Boolean);
     if (miss.length) { err.textContent = 'Il manque ' + miss.join(', ') + '.'; err.hidden = false; return; }
+    if (x.d < todayIso()) { err.textContent = 'Cette date est déjà passée. Choisissez la date du mariage.'; err.hidden = false; $('#dt').focus(); return; }
     err.hidden = true;
     lastX = x;
     await shareIn(shL);
@@ -797,7 +768,7 @@ img{max-width:100%;display:block}
     const m = location.hash.match(/^#i=([zj][A-Za-z0-9_-]+)$/);
     if (m) return showGuest(m[1]);
     $('#maker').hidden = false;
-    $('#dt').min = new Date().toISOString().slice(0, 10);
+    $('#dt').min = todayIso();
     restore();
     fitPhone(); addEventListener('resize', fitPhone);
     $('#form').addEventListener('input', preview);

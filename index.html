@@ -4,6 +4,16 @@
 <meta name="description" content="Eclaire Weddings &amp; Events, salle de mariage à Salé : 30 tables, jusqu'à 300 invités, plafond de fleurs, lustres de cristal et allée de marbre. Visite filmée et réservation.">
 <script>if (location.hash === "#regie" || /[?&]s=/.test(location.search)) location.replace("lumieres/" + location.search + location.hash);</script>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eclaire Weddings &amp; Events">
+<meta property="og:title" content="Eclaire Weddings &amp; Events · Salé">
+<meta property="og:description" content="Salle de mariage à Salé : 30 tables, jusqu'à 300 invités. Visitez la salle en vidéo.">
+<meta property="og:url" content="https://saltasimo.github.io/eclaire-lumieres/">
+<meta property="og:image" content="https://saltasimo.github.io/eclaire-lumieres/brand/og-accueil.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@800;900&family=Montserrat:wght@400;500;600&display=swap">
@@ -87,27 +97,6 @@ button{font:inherit;color:inherit}
 .strip{position:absolute;z-index:3;top:clamp(10px,1.6vw,22px);right:clamp(12px,2.6vw,44px)}
 .menu{all:unset;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;border-radius:12px}
 .menu .ic{width:24px;height:24px}
-.nav{flex:1;display:flex;align-items:center;gap:14px;margin-left:-60px}
-.thumbs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;align-items:center}
-.thumbs button{all:unset;cursor:pointer;position:relative;display:block;width:clamp(42px,4.4vw,58px);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.35),0 8px 18px rgba(0,0,0,.35);transition:transform .35s,box-shadow .35s}
-.thumbs img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) brightness(.85);transition:filter .35s}
-.thumbs button[aria-current="step"]{transform:scale(1.18);box-shadow:0 0 0 3px var(--white),0 10px 24px rgba(0,0,0,.45)}
-.thumbs button[aria-current="step"] img{filter:none}
-.thumbs button:focus-visible{outline:2px solid var(--white);outline-offset:4px}
-.nums{display:flex;flex-direction:column;align-items:center;gap:4px}
-.arrow{all:unset;cursor:pointer;display:grid;place-items:center;width:44px;height:36px}
-.arrow .ic{width:22px;height:22px}
-.arrow:disabled{opacity:.3;cursor:default}
-.arrow:focus-visible{outline:2px solid var(--white);border-radius:8px}
-.nums ol{list-style:none;margin:2px 0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:500;color:var(--white-3);font-variant-numeric:tabular-nums}
-.nums li{padding:2px 4px;border-bottom:1px solid rgba(255,255,255,.12);transition:color .3s}
-.nums li[aria-current="step"]{color:var(--white);font-weight:600;border-bottom-color:var(--white)}
-.tour{margin-top:auto;display:flex;align-items:center;gap:10px;padding:0 14px;margin-left:-96px;width:calc(100% + 96px)}
-.tour .round{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px var(--glass-line)}
-.tour .round .ic{width:14px;height:14px;fill:currentColor;stroke:none}
-.tour p{margin:0;font-size:10px;line-height:1.45;color:var(--white-2)}
-.tour b{display:block;font-weight:600;color:var(--white)}
-.connector{position:absolute;right:150px;height:1px;width:clamp(30px,5vw,70px);background:var(--white);opacity:.7;transform:translateY(-50%);transition:top .45s cubic-bezier(.3,.7,.2,1);pointer-events:none}
 
 /* bottom left */
 .social{position:absolute;left:50%;transform:translateX(-50%);bottom:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding-bottom:clamp(14px,2vw,24px)}
@@ -128,8 +117,8 @@ button{font:inherit;color:inherit}
 .site-nav a[aria-current="page"],.site-nav a:hover{color:var(--gold-hi)}
 .site-nav a:focus-visible{outline:2px solid var(--white);outline-offset:2px;border-radius:6px}
 /* booking drawer */
-.drawer{position:absolute;inset:0;z-index:20;display:flex;justify-content:flex-end;background:rgba(12,10,8,.4);opacity:0;pointer-events:none;transition:opacity .3s}
-.drawer.open{opacity:1;pointer-events:auto}
+.drawer{position:absolute;inset:0;z-index:20;display:flex;justify-content:flex-end;background:rgba(12,10,8,.4);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s}
+.drawer.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s}
 .drawer-in{width:min(440px,100%);height:100%;overflow:auto;background:rgba(22,19,16,.78);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:inset 1px 0 0 var(--glass-line);padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:18px;transform:translateX(24px);transition:transform .35s}
 .drawer.open .drawer-in{transform:none}
 .drawer-head{display:flex;align-items:center;justify-content:space-between}
@@ -149,8 +138,6 @@ button{font:inherit;color:inherit}
 .contact li{display:flex;align-items:center;gap:10px}
 .ph{border-bottom:1px dotted currentColor}
 
-.mnums{display:none;position:absolute;right:14px;bottom:20px;gap:2px;font-size:12px;font-weight:600;color:var(--white-3)}
-.mnums span[aria-current="step"]{color:var(--white)}
 @media (max-width:820px){
   .card{width:calc(100vw - 16px);height:calc(100svh - 16px - env(safe-area-inset-top,0px));max-height:none;aspect-ratio:auto;top:calc(50% + env(safe-area-inset-top,0px)/2);border-radius:20px}
   .shade{background:linear-gradient(0deg,rgba(12,10,8,.88) 0%,rgba(12,10,8,.55) 42%,rgba(12,10,8,0) 66%),linear-gradient(180deg,rgba(12,10,8,.55) 0%,rgba(12,10,8,0) 22%)}
@@ -158,20 +145,17 @@ button{font:inherit;color:inherit}
   .top .logo{left:50%;top:14px;width:104px}
   .place{display:none}
   .strip{width:auto;top:auto;left:auto;bottom:auto;right:10px;top:12px;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0}
-  .nav,.tour,.connector{display:none}
   .copy{left:20px;right:20px;width:auto;top:auto;bottom:96px;transform:none}
   .title{font-size:clamp(44px,13vw,64px)}
   .sub{letter-spacing:.3em;font-size:11px}
   .social{padding-bottom:10px}
   .copy{bottom:104px}
-  .mnums{display:flex;flex-direction:column;align-items:center;gap:8px;right:22px;top:72px;bottom:auto}
-  .mnums span:nth-child(even){display:none}
 }
 @media (max-width:820px) and (max-height:700px){ .copy .text{display:none} }
 @media (max-height:620px) and (min-width:821px){ .copy .text{display:none} .script{display:none} }
 @media (prefers-reduced-motion:reduce){
   .grain{animation:none}
-  .copy-in,.thumbs button,.thumbs img,.drawer,.drawer-in,.connector,.pill{transition:none}
+  .copy-in,.drawer,.drawer-in,.pill{transition:none}
 }
 </style>
 </head><body>
@@ -182,8 +166,6 @@ button{font:inherit;color:inherit}
   <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3.5v11.3a3.8 3.8 0 1 1-3.3-3.8"/><path d="M14 3.5c.4 2.6 2.2 4.4 5 4.6"/></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.3H9v3h2.5V21"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.2-3.6A8.3 8.3 0 1 1 8 19.2z"/><path d="M9.2 8.6c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c.6 1.1 1.4 1.9 2.5 2.5l.6-.5c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.6.8-1.3.6-3.4-.1-5-1.7s-2.3-3.8-1.7-5z"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M8 12h12M4 17h16"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></symbol>
@@ -204,7 +186,7 @@ button{font:inherit;color:inherit}
     <a class="logo" href="#" id="home" aria-label="Eclaire Weddings &amp; Events, retour au début"></a>
     <div class="place">
       <span class="place-row">Salé · Maroc <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span>
-      <small><svg class="ic" aria-hidden="true"><use href="#i-insta"/></svg>Instagram <span class="ph">@compte</span></small>
+      <small><svg class="ic" aria-hidden="true"><use href="#i-insta"/></svg>Instagram <span class="ph" id="h-insta1">@compte</span></small>
     </div>
   </header>
 
@@ -221,7 +203,7 @@ button{font:inherit;color:inherit}
     </div>
   </section>
 
-  <aside class="strip" aria-label="Les étapes de la visite">
+  <aside class="strip" aria-label="Menu du site">
     <button class="menu" type="button" id="open-menu" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </aside>
 
@@ -229,10 +211,10 @@ button{font:inherit;color:inherit}
   <footer class="social">
     <span>Réseaux sociaux</span>
     <ul>
-      <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic" aria-hidden="true"><use href="#i-insta"/></svg></a></li>
-      <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><svg class="ic" aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
-      <li><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ic" aria-hidden="true"><use href="#i-fb"/></svg></a></li>
-      <li><a href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></a></li>
+      <li><a id="s-insta" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic" aria-hidden="true"><use href="#i-insta"/></svg></a></li>
+      <li><a id="s-tiktok" href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><svg class="ic" aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
+      <li><a id="s-fb" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ic" aria-hidden="true"><use href="#i-fb"/></svg></a></li>
+      <li><a id="s-wa" href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></a></li>
     </ul>
   </footer>
   <span class="bar" aria-hidden="true"></span>
@@ -259,10 +241,10 @@ button{font:inherit;color:inherit}
         <p class="status span-2" id="book-status" role="status"></p>
       </form>
       <ul class="contact">
-        <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><span class="ph">Adresse</span>, Salé</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span class="ph">06 00 00 00 00</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-insta"/></svg><span class="ph">@compte</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Visites : <span class="ph">jours et horaires</span></span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><span class="ph" id="h-address">Adresse</span>, Salé</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span class="ph" id="h-phone">06 00 00 00 00</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-insta"/></svg><span class="ph" id="h-insta2">@compte</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Visites : <span class="ph" id="h-hours">jours et horaires</span></span></li>
       </ul>
     </div>
   </div>
@@ -278,6 +260,8 @@ button{font:inherit;color:inherit}
 <div class="track" id="track" aria-hidden="true"></div>
 
 <script>
+/* Informations de la salle : à remplir une fois confirmées. Numéros au format international, chiffres seulement (ex. 2126...). */
+const HALL = { whatsapp: '', phone: '', address: '', maps: '', hours: '', instagram: '', tiktok: '', facebook: '' };
 (() => {
   const N = 240, FPS = 8, DUR = N / FPS;
   const STOPS = [0, 7.5, 13.75, 18.25, 23.75];
@@ -301,9 +285,6 @@ button{font:inherit;color:inherit}
     if (canF) bctx.filter = BGF;   /* resizing the canvas resets its filter, so set it each time */
     cover(bctx, im, 320, 180);
   };
-  const thumbs = [...document.querySelectorAll('#thumbs button')];
-  const nums = [...document.querySelectorAll('#nums li')];
-  const mnums = [...document.querySelectorAll('#mnums span')].filter((_, i) => i % 2 === 0);
 
   /* frames: 8 per second, plus 24 per second through the fast dive (5.4 to 6.9 s) */
   /* portrait screens get a lighter, centre-cropped set */
@@ -326,7 +307,7 @@ button{font:inherit;color:inherit}
   let loNext = 0, active = 0;
   function nextHi() {
     while (hiFirst.length) { const k = hiFirst.shift(); if (!asked[k]) return k; }
-    if (!vFail) return -1;   /* the sharp film comes from the video; frames only if it fails */
+    if (!vFail || vReady) return -1;   /* the sharp film comes from the video; frames only while it is missing */
     const c = lower(target);
     for (let d = 0; d < M; d++) {
       if (c + d < M && !asked[c + d]) return c + d;
@@ -363,7 +344,8 @@ button{font:inherit;color:inherit}
   video.muted = true; video.playsInline = true; video.preload = 'auto';
   video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
   let vReady = false, vFail = false, vWant = -1;
-  const vFallback = () => { if (!vReady) { vFail = true; pump(); } };
+  const vFallback = () => { if (!vReady && !vFail) { vFail = true; pump(); } };
+  const vBroken = () => { vReady = false; vFail = true; dirty = true; pump(); tick(); };
   function vSeek(t) {
     vWant = Math.min(t, (video.duration || DUR) - 0.02);
     if (!video.seeking && Math.abs(video.currentTime - vWant) > 0.01) video.currentTime = vWant;
@@ -372,15 +354,26 @@ button{font:inherit;color:inherit}
     if (Math.abs(video.currentTime - vWant) > 0.01) video.currentTime = vWant;
     dirty = true; tick();
   });
-  video.addEventListener('error', vFallback);
+  video.addEventListener('error', vBroken);
   function loadVideo() {
-    fetch(VSRC).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => {
+    const ctl = window.AbortController ? new AbortController() : null;
+    const slow = setTimeout(() => ctl && ctl.abort(), 60000);
+    fetch(VSRC, ctl ? { signal: ctl.signal } : {}).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => {
+      clearTimeout(slow);
       video.src = URL.createObjectURL(b);
-      video.addEventListener('loadeddata', () => {
-        const go = () => { video.pause(); vReady = true; vSeek(shown < 0 ? target : shown); };
+      let started = false;
+      const go = () => { video.pause(); vReady = true; dirty = true; vSeek(shown < 0 ? target : shown); tick(); };
+      const start = () => {
+        if (started || video.readyState < 2) return; started = true;
         const p = video.play(); p && p.then ? p.then(go, go) : go();
-      }, { once: true });
+      };
+      video.addEventListener('loadeddata', start);
       video.load();
+      /* some phones (battery saver) keep a video asleep until the visitor touches the page */
+      const wake = () => { if (vReady) return; const p = video.play(); if (p && p.then) p.then(start, () => {}); };
+      ['touchend', 'click'].forEach(ev => addEventListener(ev, wake, { passive: true }));
+      /* still nothing after 5 s: bring the sharp pictures in; the video takes over if it wakes up later */
+      setTimeout(vFallback, 5000);
     }).catch(vFallback);
   }
   loadVideo();
@@ -400,7 +393,6 @@ button{font:inherit;color:inherit}
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     bg.width = 320; bg.height = 180;
     dirty = true;
-    placeConnector();
   }
   function cover(c, im, w, h) {
     const iw = im.videoWidth || im.naturalWidth, ih = im.videoHeight || im.naturalHeight;
@@ -410,7 +402,7 @@ button{font:inherit;color:inherit}
   }
   /* 16.0 to 16.55 s the camera brushes past a chair: replaced by a soft dissolve */
   const G0 = 16.0, G1 = 16.55;
-  function draw(t, settled) {
+  function draw(t) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (vReady && !(t > G0 && t < G1)) {
       vSeek(t); cover(ctx, video, W, H); paintBg(video); return;
@@ -422,7 +414,6 @@ button{font:inherit;color:inherit}
     } else {
       k0 = lower(t); k1 = Math.min(M - 1, k0 + 1);
       const span = TT[k1] - TT[k0]; frac = span > 0 ? (t - TT[k0]) / span : 0;
-      if (settled) { if (frac > 0.5) k0 = k1; frac = 0; }
     }
     const a = pic(k0) ? k0 : nearest(k0);
     if (a < 0) return;
@@ -454,30 +445,20 @@ button{font:inherit;color:inherit}
     };
     if (first || reduce) apply();
     else { box.classList.add('out'); setTimeout(() => { apply(); box.classList.remove('out'); }, 260); }
-    thumbs.forEach((b, i) => i === k ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
-    nums.forEach((n, i) => i === k ? n.setAttribute('aria-current', 'step') : n.removeAttribute('aria-current'));
-    mnums.forEach((n, i) => i === k ? n.setAttribute('aria-current', 'step') : n.removeAttribute('aria-current'));
-    placeConnector();
   }
-  function placeConnector() {
-    const b = thumbs[Math.max(0, scene)], cn = $('connector'); if (!b || !cn) return;
-    const r = b.getBoundingClientRect(), c = card.getBoundingClientRect();
-    cn.style.top = (r.top + r.height / 2 - c.top) + 'px';
-  }
-
   function frame() {
     raf = 0;
     const prev = shown;
     if (shown < 0 || reduce || touring) shown = target; else shown += (target - shown) * 0.2;
     if (Math.abs(target - shown) < 0.002) shown = target;
-    if (dirty || shown !== prev) { draw(shown, false); dirty = false; }
+    if (dirty || shown !== prev) { draw(shown); dirty = false; }
     setScene(sceneAt(shown));
     $('progress').style.width = (uOfT(shown) * 100).toFixed(2) + '%';
     if (shown !== target) tick();
   }
   function tick() { if (!raf) raf = requestAnimationFrame(frame); }
 
-  /* the thumbnails and arrows still jump to a scene on click; scrolling itself is never taken over */
+  /* the logo glides back to the entrance; scrolling itself is never taken over */
   let gliding = false, glideRaf = 0, touring = false;
   function stopGlide() { if (gliding) { cancelAnimationFrame(glideRaf); gliding = false; } if (touring) endTour(); }
   function glideTo(y1) {
@@ -492,7 +473,6 @@ button{font:inherit;color:inherit}
     };
     glideRaf = requestAnimationFrame(step);
   }
-  function goStop(k) { stopGlide(); glideTo(yOf(STOPS[Math.max(0, Math.min(STOPS.length - 1, k))])); }
 
   /* "Vidéo": plays the whole tour at the film's real speed */
   let tourRaf = 0;
@@ -520,13 +500,29 @@ button{font:inherit;color:inherit}
   addEventListener('scroll', () => { readScroll(); tick(); }, { passive: true });
   ['wheel', 'touchstart'].forEach(ev => addEventListener(ev, stopGlide, { passive: true }));
   addEventListener('keydown', e => {
-    if ($('drawer').classList.contains('open')) { if (e.key === 'Escape') closeBook(); return; }
+    if ($('drawer').classList.contains('open')) { if (e.key === 'Escape') closeBook();
+      if (e.key === 'Tab') {   /* keep the focus inside the open panel */
+        const f = [...$('drawer').querySelectorAll('a[href],button,input,select')], a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+        else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      }
+      return; }
   });
   addEventListener('resize', () => { layout(); readScroll(); tick(); });
-  thumbs.forEach(b => b.addEventListener('click', () => goStop(+b.dataset.k)));
-  $('home').addEventListener('click', e => { e.preventDefault(); goStop(0); });
+  $('home').addEventListener('click', e => { e.preventDefault(); stopGlide(); glideTo(0); });
+
+  /* hall details: each one replaces its placeholder as soon as it is filled in */
+  const setText = (id, v) => { if (v) { $(id).textContent = v; $(id).classList.remove('ph'); } };
+  const at = u => '@' + u.replace(/\/+$/, '').split('/').pop().replace(/^@/, '');
+  if (HALL.instagram) { setText('h-insta1', at(HALL.instagram)); setText('h-insta2', at(HALL.instagram)); $('s-insta').href = HALL.instagram; }
+  if (HALL.tiktok) $('s-tiktok').href = HALL.tiktok;
+  if (HALL.facebook) $('s-fb').href = HALL.facebook;
+  if (HALL.whatsapp) $('s-wa').href = 'https://wa.me/' + HALL.whatsapp;
+  setText('h-phone', HALL.phone); setText('h-hours', HALL.hours); setText('h-address', HALL.address);
 
   /* booking drawer */
+  const todayIso = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  $('res-date').min = todayIso();
   let lastFocus = null;
   function openBook(e) { stopGlide(); lastFocus = document.activeElement; $('drawer').classList.add('open'); document.documentElement.style.overflow = 'hidden'; const menu = e && e.currentTarget && e.currentTarget.id === 'open-menu'; setTimeout(() => (menu ? document.querySelector('.site-nav a') : $('res-name')).focus(), 60); }
   function closeBook() { $('drawer').classList.remove('open'); document.documentElement.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
@@ -540,10 +536,16 @@ button{font:inherit;color:inherit}
     const st = $('book-status');
     const missing = [['res-name', 'votre nom'], ['res-phone', 'votre téléphone'], ['res-date', 'la date souhaitée']].filter(([id]) => !$(id).value.trim());
     if (missing.length) { st.textContent = 'Il manque ' + missing.map(m => m[1]).join(', ') + '.'; $(missing[0][0]).focus(); return; }
-    st.textContent = 'Merci, ' + $('res-name').value.trim() + ". Cet aperçu n'envoie rien pour l'instant. Sur le site en ligne, votre demande arrivera directement chez l'équipe Eclaire.";
+const day = $('res-date').value;
+    if (day < todayIso()) { st.textContent = 'Cette date est déjà passée. Choisissez une date à venir.'; $('res-date').focus(); return; }
+    if (!HALL.whatsapp) { st.textContent = 'Merci, ' + $('res-name').value.trim() + ". Cet aperçu n'envoie rien pour l'instant : le numéro WhatsApp de la salle n'est pas encore ajouté."; return; }
+    const when = new Intl.DateTimeFormat('fr-FR', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(day + 'T12:00:00Z'));
+    const guests = $('res-guests').value.trim();
+    const msg = ['Bonjour, je souhaite réserver une visite de la salle Eclaire.', '', 'Nom : ' + $('res-name').value.trim(), 'Téléphone : ' + $('res-phone').value.trim(), 'Événement : ' + $('res-type').value, 'Date souhaitée : ' + when].concat(guests ? ['Invités : ' + guests] : []).join('\n');
+    const a = document.createElement('a'); a.href = 'https://wa.me/' + HALL.whatsapp + '?text=' + encodeURIComponent(msg); a.target = '_blank'; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove();
+    st.textContent = 'WhatsApp s\'ouvre avec votre demande déjà écrite. Envoyez-la pour terminer.';
   });
 
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeConnector);
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   scrollTo(0, 0);
   layout(); readScroll(); setScene(0); pump(); tick();
